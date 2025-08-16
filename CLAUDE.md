@@ -21,8 +21,7 @@ React Router V7、SQLite（Cloudflare D1）、Cloudflare Workersを使用した�
 ### 初回セットアップ
 ```bash
 pnpm install
-wrangler d1 create todo-db
-wrangler d1 execute todo-db --local --file=./schema.sql
+npm run db:init  # ローカルD1データベースにマイグレーションを適用
 ```
 
 ## コーディング規約
@@ -156,7 +155,12 @@ pnpm deploy:preview
 
 ### よくある問題
 
-#### D1データベース接続エラー
+#### D1データベース接続エラー（no such table エラー）
+- **解決方法**: `npm run db:init`を実行してローカルデータベースにマイグレーションを適用
+- マイグレーションファイルは`drizzle/`ディレクトリに自動生成される
+- 初回実行時やテーブル構造変更後は必ずマイグレーションを実行
+
+#### D1データベース接続エラー（その他）
 - `wrangler.toml`のdatabase_idが正しいか確認
 - `wrangler login`で認証済みか確認
 
